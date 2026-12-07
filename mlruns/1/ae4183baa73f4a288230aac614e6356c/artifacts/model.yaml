@@ -1,0 +1,21 @@
+model:
+  architecture: unimodal_text           # Options: unimodal_text, unimodal_tabular, late_fusion, intermediate_fusion
+  modalities: [text, tabular]
+  text_dim: 384
+  tab_dim: 4
+  num_classes: 49
+  hidden_text_dim: 64
+  hidden_tab_dim: 32
+  fusion_hidden_dim: 48
+  dropout: 0.3
+  modality_dropout: 0.15
+  aux_loss_weight: 0.2
+
+train:
+  seed: 2026
+  batch_size: 32
+  epochs: 40
+  lr: 0.001
+  weight_decay: 0.0001
+  patience: 7
+  grad_clip: 1.0

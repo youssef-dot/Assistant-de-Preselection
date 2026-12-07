@@ -5,7 +5,7 @@ stages:
       - src/data_loader.py
       - configs/params.yaml
     outs:
-      - C:\Users\youssef\OneDrive\Bureau\5EME\DeepLearning\projet6\data\dataset_resume_fusionne_final.csv
+      - data/dataset_resume_fusionne_final.csv
 
   preprocessing:
     cmd: python src/data_processor.py
@@ -18,7 +18,40 @@ stages:
       - data/processed/test.csv
 
   evaluate_data:
-    cmd: pytest tests/test_data_quality.py
+    cmd: python -m pytest tests/test_data_quality.py
     deps:
       - tests/test_data_quality.py
       - data/processed/train.csv
+
+  features:
+    cmd: python -m src.features
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - src/features.py
+    outs:
+      - data/features
+
+  train:
+    cmd: python -m src.train
+    deps:
+      - data/features
+      - src/models
+      - src/dataset.py
+      - src/train.py
+      - configs/model.yaml
+    outs:
+      - models/model.pt
+
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+      - models/model.pt
+      - data/features
+      - src/evaluate.py
+    metrics:
+      - reports/metrics.json:
+          cache: false
+    plots:
+      - reports/plots/learning_curves.png:
+          cache: false

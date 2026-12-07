@@ -32,6 +32,21 @@ jobs:
         # exit-zero treats all errors as warnings.
         flake8 src --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
 
-    - name: Run Data & Code Unit Tests
-      run: |
-        pytest tests/
+    - name: Run Data & Code Unit Tests (Data + Model)
+      run: python -m pytest -v
+    - name: Smoke Test Training (1 epoch CPU)
+        run: |
+          python -c "
+          import os, numpy as np
+          os.makedirs('data/features', exist_ok=True)
+          for s, n in [('train', 16), ('val', 8), ('test', 8)]:
+              np.save(f'data/features/{s}_txt.npy', np.random.randn(n, 384).astype('float32'))
+              np.save(f'data/features/{s}_tab.npy', np.random.randn(n, 4).astype('float32'))
+              np.save(f'data/features/{s}_y.npy', np.random.randint(0, 49, size=(n,)).astype('int64'))
+          from ruamel.yaml import YAML
+          y = YAML()
+          cfg = y.load(open('configs/model.yaml'))
+          cfg['train']['epochs'] = 1
+          y.dump(cfg, open('configs/model.yaml', 'w'))
+          "
+          python -m src.train

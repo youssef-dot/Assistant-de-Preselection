@@ -12,7 +12,7 @@ stages:
       md5: 8d4c4c2218ae5b842d0f60dfb64cc6cf
       size: 1918
     outs:
-    - path: data\dataset_resume_fusionne_final.csv
+    - path: data/dataset_resume_fusionne_final.csv
       hash: md5
       md5: a28a4b214ad45dc55fca6d5f5b3c0249
       size: 19043274
@@ -41,7 +41,7 @@ stages:
       md5: d44781020afd3b8805c3ca1337e80fdf
       size: 12435376
   evaluate_data:
-    cmd: pytest tests/test_data_quality.py
+    cmd: python -m pytest tests/test_data_quality.py
     deps:
     - path: data/processed/train.csv
       hash: md5
@@ -51,3 +51,79 @@ stages:
       hash: md5
       md5: c74664a63bcf854abc4510c150a5b809
       size: 861
+  features:
+    cmd: python -m src.features
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: ae117857d540a3f5579cfe03723cc384
+      size: 3086694
+    - path: data/processed/train.csv
+      hash: md5
+      md5: d44781020afd3b8805c3ca1337e80fdf
+      size: 12435376
+    - path: src/features.py
+      hash: md5
+      md5: b281debb01933d7e5244f55b66b8386c
+      size: 5758
+    outs:
+    - path: data/features
+      hash: md5
+      md5: ac2509a38ba968f0ead3d7938af32158.dir
+      size: 4209616
+      nfiles: 10
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: configs/model.yaml
+      hash: md5
+      md5: 4559b2bc84ffb1b45df76a85a927928c
+      size: 467
+    - path: data/features
+      hash: md5
+      md5: ac2509a38ba968f0ead3d7938af32158.dir
+      size: 4209616
+      nfiles: 10
+    - path: src/dataset.py
+      hash: md5
+      md5: df4444062e6c61bf8eb5880d7fa9fabf
+      size: 3431
+    - path: src/models
+      hash: md5
+      md5: ebe63406f70fafcd3606184e6178c086.dir
+      size: 21998
+      nfiles: 10
+    - path: src/train.py
+      hash: md5
+      md5: 0e08e5d9cdbb7668613590a4e597d114
+      size: 6684
+    outs:
+    - path: models/model.pt
+      hash: md5
+      md5: 472da62a4f9def35d0ae53bd1c65d6a4
+      size: 140743
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+    - path: data/features
+      hash: md5
+      md5: ac2509a38ba968f0ead3d7938af32158.dir
+      size: 4209616
+      nfiles: 10
+    - path: models/model.pt
+      hash: md5
+      md5: 472da62a4f9def35d0ae53bd1c65d6a4
+      size: 140743
+    - path: src/evaluate.py
+      hash: md5
+      md5: 2c2fd69cd96ba7105605a27a272fcf1b
+      size: 4026
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: d862a54333d0add17686849f24548861
+      size: 363
+    - path: reports/plots/learning_curves.png
+      hash: md5
+      md5: 9456ea2414da9c3b8f6d9d35f1074060
+      size: 51051
