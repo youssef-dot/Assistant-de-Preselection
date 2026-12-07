@@ -17,7 +17,5 @@ quality_checks:
   required_struct_columns: ["experience_years", "education_level"]
 
 model:
-  text_encoder: "distilbert-base-uncased"
-  batch_size: 16
-  epochs: 5
-  learning_rate: 0.0001
+  text_model: "sentence-transformers/all-MiniLM-L6-v2"
+  embedding_dir: "data/embeddings"
