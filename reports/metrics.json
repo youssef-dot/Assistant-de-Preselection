@@ -1,0 +1,17 @@
+{
+  "architecture": "intermediate_fusion",
+  "test_f1_macro": 0.4056,
+  "test_accuracy": 0.692,
+  "num_parameters": 33762,
+  "avg_epoch_time_s": 0.269,
+  "modality_masking_test": {
+    "without_tabular": {
+      "f1_macro": 0.3923,
+      "accuracy": 0.6902
+    },
+    "without_text": {
+      "f1_macro": 0.016,
+      "accuracy": 0.0557
+    }
+  }
+}

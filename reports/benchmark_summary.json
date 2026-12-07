@@ -1,0 +1,42 @@
+[
+  {
+    "architecture": "unimodal_text",
+    "modalites": "Texte",
+    "f1_mean": 0.3963,
+    "f1_std": 0.0195,
+    "acc_mean": 0.6834,
+    "acc_std": 0.0075,
+    "num_params": 30353,
+    "time_s": 0.214
+  },
+  {
+    "architecture": "unimodal_tabular",
+    "modalites": "Tabulaire",
+    "f1_mean": 0.0113,
+    "f1_std": 0.002,
+    "acc_mean": 0.039,
+    "acc_std": 0.0045,
+    "num_params": 4241,
+    "time_s": 0.202
+  },
+  {
+    "architecture": "late_fusion",
+    "modalites": "Texte + Tabulaire",
+    "f1_mean": 0.3965,
+    "f1_std": 0.0115,
+    "acc_mean": 0.6858,
+    "acc_std": 0.0023,
+    "num_params": 34595,
+    "time_s": 0.285
+  },
+  {
+    "architecture": "intermediate_fusion",
+    "modalites": "Texte + Tabulaire",
+    "f1_mean": 0.3878,
+    "f1_std": 0.0171,
+    "acc_mean": 0.6729,
+    "acc_std": 0.0159,
+    "num_params": 33762,
+    "time_s": 0.356
+  }
+]
