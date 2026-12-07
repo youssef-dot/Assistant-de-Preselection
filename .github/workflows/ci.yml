@@ -41,6 +41,7 @@ jobs:
               "Resume_str": ["Python developer with 5 years experience"] * 20,
               "Category": ["DATA SCIENCE"] * 10 + ["HR"] * 10
           })
+          df.to_csv("data/dataset_resume_fusionne_final.csv", index=False)
           df.to_csv("data/processed/train.csv", index=False)
           df.to_csv("data/processed/test.csv", index=False)
           for s, n in [("train", 16), ("val", 8), ("test", 8)]:
